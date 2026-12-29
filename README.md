@@ -1,2 +1,2 @@
 # yagizdogan0612.github.io
-yagizdogan0612 Homepage
+Açık Kaynak Yazılım Geliştirme Dersi Proje Ödevi
