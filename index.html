@@ -2,641 +2,703 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Açık Kaynak | Dönem Projesi</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-:root {
-    --bg: #080d1b;
-    --panel: #101a30;
-    --purple: #8565ff;
-    --blue: #438bff;
-    --text: #f5f7ff;
-    --muted: #a1aec5;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: 'Inter', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    overflow-x: hidden;
-}
-
-.container {
-    width: 88%;
-    max-width: 1150px;
-    margin: auto;
-}
-
-/* NAVBAR */
-
-header {
-    padding: 25px 0;
-    border-bottom: 1px solid rgba(255,255,255,.07);
-    background: rgba(8,13,27,.85);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    backdrop-filter: blur(15px);
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-
-.logo span {
-    color: var(--purple);
-}
-
-.nav-links {
-    display: flex;
-    gap: 30px;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: var(--muted);
-    font-size: 14px;
-    transition: .3s;
-}
-
-.nav-links a:hover {
-    color: white;
-}
-
-/* HERO */
-
-.hero {
-    min-height: 650px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 50px;
-    position: relative;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 450px;
-    height: 450px;
-    background: var(--purple);
-    filter: blur(180px);
-    opacity: .16;
-    top: 40px;
-    left: -150px;
-    z-index: -1;
-}
-
-.hero-text {
-    max-width: 650px;
-}
-
-.tag {
-    display: inline-block;
-    padding: 8px 16px;
-    border: 1px solid rgba(133,101,255,.4);
-    background: rgba(133,101,255,.1);
-    border-radius: 30px;
-    color: #b8a7ff;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 6vw, 72px);
-    line-height: 1.12;
-    letter-spacing: -3px;
-    margin: 25px 0;
-}
-
-.hero h1 span {
-    background: linear-gradient(90deg, #987cff, #45a4ff);
-    -webkit-background-clip: text;
-    color: transparent;
-}
-
-.hero p {
-    color: var(--muted);
-    font-size: 16px;
-    max-width: 590px;
-}
-
-.buttons {
-    display: flex;
-    gap: 15px;
-    margin-top: 35px;
-    flex-wrap: wrap;
-}
-
-.btn {
-    padding: 13px 23px;
-    border-radius: 9px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 700;
-    transition: .3s;
-}
-
-.primary {
-    background: linear-gradient(100deg, #8565ff, #438bff);
-    color: white;
-}
-
-.secondary {
-    border: 1px solid rgba(255,255,255,.2);
-    color: white;
-}
-
-.btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 30px rgba(100,90,255,.2);
-}
-
-/* HERO CARD */
-
-.hero-card {
-    width: 330px;
-    min-width: 280px;
-    padding: 35px;
-    border: 1px solid rgba(255,255,255,.1);
-    background: linear-gradient(145deg, #172442, #10172b);
-    border-radius: 22px;
-    box-shadow: 0 25px 70px rgba(0,0,0,.3);
-    position: relative;
-}
-
-.code-icon {
-    font-size: 65px;
-    color: #987cff;
-    margin-bottom: 20px;
-}
-
-.hero-card h3 {
-    font-size: 22px;
-    margin-bottom: 10px;
-}
-
-.hero-card p {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-.card-line {
-    height: 4px;
-    border-radius: 10px;
-    background: linear-gradient(90deg, #8565ff, #438bff);
-    margin-top: 25px;
-}
-
-/* GENERAL SECTIONS */
-
-section {
-    padding: 90px 0;
-}
-
-.section-tag {
-    color: #987cff;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.section-title {
-    font-size: 38px;
-    letter-spacing: -1.5px;
-    margin: 10px 0 15px;
-}
-
-.section-desc {
-    color: var(--muted);
-    max-width: 650px;
-    margin-bottom: 35px;
-}
-
-/* PROJECT */
-
-.project-box {
-    background: linear-gradient(120deg, #121e38, #10172b);
-    border: 1px solid rgba(255,255,255,.09);
-    padding: 40px;
-    border-radius: 20px;
-}
-
-.project-box p {
-    color: var(--muted);
-    margin-top: 15px;
-}
-
-/* TECHNOLOGIES */
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.card {
-    background: var(--panel);
-    border: 1px solid rgba(255,255,255,.08);
-    padding: 30px;
-    border-radius: 17px;
-    transition: .3s;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    border-color: rgba(133,101,255,.5);
-}
-
-.card-icon {
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.card h3 {
-    margin-bottom: 10px;
-}
-
-.card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* STUDENT */
-
-.student {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-    padding: 40px;
-    background: linear-gradient(110deg, #171d3d, #111c32);
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 20px;
-}
-
-.student p {
-    color: var(--muted);
-}
-
-.student-info {
-    margin-top: 15px;
-}
-
-.student-info span {
-    color: #a994ff;
-    font-weight: 700;
-}
-
-/* CONTACT */
-
-.contact {
-    text-align: center;
-    padding: 65px 25px;
-    border-radius: 22px;
-    background: linear-gradient(120deg, #211b4c, #112747);
-    border: 1px solid rgba(255,255,255,.1);
-}
-
-.contact p {
-    color: #c0c8dc;
-    margin: 15px 0 30px;
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid rgba(255,255,255,.08);
-    padding: 30px 0;
-    text-align: center;
-    color: #77839d;
-    font-size: 13px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 800px) {
-
-    .hero {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        padding: 80px 0;
-    }
-
-    .hero-card {
-        width: 100%;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .student {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .nav-links {
-        gap: 12px;
-    }
-
-    .nav-links a {
-        font-size: 11px;
-    }
-
-    .section-title {
-        font-size: 30px;
-    }
-}
-
-@media(max-width: 480px) {
-    .container {
-        width: 91%;
-    }
-
-    nav {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .hero h1 {
-        font-size: 43px;
-    }
-
-    .project-box {
-        padding: 25px;
-    }
-
-    .student {
-        padding: 25px;
-    }
-}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Açık Kaynak Yazılım Kodlama | Dönem Projesi</title>
+
+    <!-- TÜM CSS KODLARI BU DOSYANIN İÇİNDEDİR -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080d1b;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: #0d1428;
+            border-bottom: 1px solid #202a45;
+            padding: 22px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #987cff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #aeb9d0;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #987cff;
+        }
+
+        /* ANA SAYFA */
+
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            position: relative;
+        }
+
+        .hero-text {
+            max-width: 650px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 17px;
+            background: #1d1940;
+            border: 1px solid #6550b9;
+            color: #bbaaff;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            line-height: 1.15;
+            margin: 25px 0;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: #987cff;
+        }
+
+        .hero-text p {
+            color: #aeb9d0;
+            font-size: 16px;
+            max-width: 600px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 23px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: linear-gradient(100deg, #8565ff, #438bff);
+            color: white;
+        }
+
+        .secondary {
+            border: 1px solid #59647c;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        /* HERO KARTI */
+
+        .hero-card {
+            min-width: 280px;
+            width: 320px;
+            padding: 35px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #192746, #111a30);
+            border: 1px solid #303b59;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-card .code {
+            font-size: 65px;
+            font-weight: bold;
+            color: #987cff;
+            margin-bottom: 15px;
+        }
+
+        .hero-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .hero-card p {
+            color: #aeb9d0;
+            font-size: 14px;
+        }
+
+        .line {
+            height: 4px;
+            background: linear-gradient(90deg, #8565ff, #438bff);
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        /* GENEL BÖLÜMLER */
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-tag {
+            color: #987cff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin: 10px 0 20px;
+            letter-spacing: -1px;
+        }
+
+        .section-title span {
+            color: #987cff;
+        }
+
+        .section-desc {
+            color: #aeb9d0;
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        /* PROJE HAKKINDA */
+
+        .project-box {
+            padding: 40px;
+            background: #111c32;
+            border: 1px solid #293754;
+            border-radius: 18px;
+        }
+
+        .project-box h3 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .project-box p {
+            color: #aeb9d0;
+            margin-bottom: 15px;
+        }
+
+        /* TEKNOLOJİLER */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #111c32;
+            border: 1px solid #293754;
+            padding: 30px;
+            border-radius: 17px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: #8565ff;
+        }
+
+        .card-icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #aeb9d0;
+            font-size: 14px;
+        }
+
+        /* ÖĞRENCİ BİLGİLERİ */
+
+        .student-box {
+            padding: 40px;
+            background: linear-gradient(120deg, #171d3d, #111c32);
+            border: 1px solid #34345d;
+            border-radius: 18px;
+        }
+
+        .student-box h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #bbaaff;
+        }
+
+        .student-row {
+            padding: 13px 0;
+            border-bottom: 1px solid #303b59;
+            display: flex;
+            gap: 10px;
+        }
+
+        .student-row:last-child {
+            border-bottom: none;
+        }
+
+        .student-row strong {
+            color: #a994ff;
+            min-width: 125px;
+        }
+
+        .student-row span {
+            color: #d5dced;
+        }
+
+        /* İLETİŞİM */
+
+        .contact {
+            text-align: center;
+            padding: 60px 25px;
+            border-radius: 20px;
+            background: linear-gradient(120deg, #211b4c, #112747);
+            border: 1px solid #34345d;
+        }
+
+        .contact p {
+            color: #c0c8dc;
+            margin: 15px 0 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 30px;
+            border-top: 1px solid #202a45;
+            padding: 30px 0;
+            text-align: center;
+            color: #8290aa;
+            font-size: 13px;
+        }
+
+        /* MOBİL UYUMLULUK */
+
+        @media (max-width: 800px) {
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: center;
+                padding: 80px 0;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero-card {
+                width: 100%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .container {
+                width: 92%;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+
+            .project-box,
+            .student-box {
+                padding: 25px;
+            }
+
+            .student-row {
+                flex-direction: column;
+                gap: 3px;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
+    <!-- MENÜ -->
 
-<header>
-<div class="container">
-<nav>
+    <header>
+        <div class="container">
+            <nav>
 
-<div class="logo">OPEN<span>SOURCE.</span></div>
+                <div class="logo">
+                    OPEN<span>SOURCE.</span>
+                </div>
 
-<div class="nav-links">
-<a href="#anasayfa">Ana Sayfa</a>
-<a href="#proje">Proje Hakkında</a>
-<a href="#teknolojiler">Teknolojiler</a>
-<a href="#ogrenci">Öğrenci</a>
-</div>
+                <div class="nav-links">
+                    <a href="#anasayfa">Ana Sayfa</a>
+                    <a href="#proje">Proje</a>
+                    <a href="#teknolojiler">Teknolojiler</a>
+                    <a href="#ogrenci">Öğrenci</a>
+                </div>
 
-</nav>
-</div>
-</header>
+            </nav>
+        </div>
+    </header>
 
 
-<main class="container">
+    <main class="container">
 
-<!-- ANA SAYFA -->
+        <!-- ANA SAYFA -->
 
-<div class="hero" id="anasayfa">
+        <div class="hero" id="anasayfa">
 
-<div class="hero-text">
+            <div class="hero-text">
 
-<div class="tag">DÖNEM PROJESİ • 2026</div>
+                <div class="tag">
+                    AÇIK KAYNAK YAZILIM KODLAMA DERSİ
+                </div>
 
-<h1>
-Açık Kaynak<br>
-<span>Yazılım Kodlama</span>
-</h1>
+                <h1>
+                    Dönem<br>
+                    <span>Projesi.</span>
+                </h1>
 
-<p>
-Bu web sitesi, Açık Kaynak Yazılım Kodlama
-dersi kapsamında hazırlanan dönem projesidir.
-HTML ve CSS teknolojileri kullanılarak
-oluşturulan bu çalışma, web tasarımı ve
-geliştirme sürecini uygulamalı olarak
-sunmayı amaçlamaktadır.
-</p>
+                <p>
+                    Bu web sitesi, Açık Kaynak Yazılım Kodlama
+                    dersi kapsamında hazırlanan dönem projesidir.
+                    HTML ve CSS teknolojileri kullanılarak
+                    oluşturulan bu çalışma, web sitesi tasarımı
+                    ve geliştirme sürecini uygulamalı olarak
+                    göstermeyi amaçlamaktadır.
+                </p>
 
-<div class="buttons">
-<a href="#proje" class="btn primary">
-Projeyi Keşfet →
-</a>
+                <div class="buttons">
 
-<a href="#teknolojiler" class="btn secondary">
-Kullanılan Teknolojiler
-</a>
-</div>
+                    <a href="#proje" class="btn primary">
+                        Projeyi İncele →
+                    </a>
 
-</div>
+                    <a href="#ogrenci" class="btn secondary">
+                        Öğrenci Bilgileri
+                    </a>
 
-<div class="hero-card">
+                </div>
 
-<div class="code-icon">&lt;/&gt;</div>
+            </div>
 
-<h3>Web Development</h3>
 
-<p>
-HTML ve CSS kullanılarak hazırlanmış,
-modern tasarım anlayışına sahip
-kişisel dönem projesi.
-</p>
+            <div class="hero-card">
 
-<div class="card-line"></div>
+                <div class="code">
+                    &lt;/&gt;
+                </div>
 
-</div>
+                <h3>Web Development</h3>
 
-</div>
+                <p>
+                    HTML ve CSS kullanılarak hazırlanmış
+                    modern bir web sitesi dönem projesi.
+                </p>
 
+                <div class="line"></div>
 
-<!-- PROJE HAKKINDA -->
+            </div>
 
-<section id="proje">
+        </div>
 
-<div class="section-tag">PROJE TANITIMI</div>
 
-<h2 class="section-title">
-Proje Hakkında<span style="color:#8565ff">.</span>
-</h2>
+        <!-- PROJE HAKKINDA -->
 
-<p class="section-desc">
-Bu çalışma, ders kapsamında edinilen teorik bilgilerin
-uygulamaya aktarılması amacıyla hazırlanmıştır.
-</p>
+        <section id="proje">
 
-<div class="project-box">
+            <div class="section-tag">
+                PROJE TANITIMI
+            </div>
 
-<h2>Projenin Amacı</h2>
+            <h2 class="section-title">
+                Proje Hakkında<span>.</span>
+            </h2>
 
-<p>
-Projenin temel amacı, GitHub platformu ve GitHub Pages
-kullanılarak bir web sitesinin oluşturulması ve
-yayınlanması sürecini öğrenmektir.
-</p>
+            <p class="section-desc">
+                Açık Kaynak Yazılım Kodlama dersi kapsamında
+                hazırlanan bu çalışmanın amacı ve içeriği.
+            </p>
 
-<p>
-Bu kapsamda HTML ile web sayfasının yapısı oluşturulmuş,
-CSS ile görsel tasarımı ve kullanıcı deneyimi
-düzenlenmiştir. Hazırlanan sayfanın GitHub üzerinde
-bir repository aracılığıyla yayınlanması hedeflenmiştir.
-</p>
+            <div class="project-box">
 
-</div>
+                <h3>Projenin Amacı</h3>
 
-</section>
+                <p>
+                    Bu projenin temel amacı, GitHub platformunu
+                    kullanarak bir web sitesi oluşturmak ve
+                    GitHub Pages aracılığıyla internet ortamında
+                    yayınlama sürecini uygulamalı olarak öğrenmektir.
+                </p>
 
+                <p>
+                    Proje kapsamında HTML kullanılarak web
+                    sayfasının yapısı oluşturulmuş, CSS kullanılarak
+                    sayfanın görsel tasarımı düzenlenmiştir.
+                </p>
 
-<!-- TEKNOLOJİLER -->
+                <p>
+                    Hazırlanan web sitesi, açık kaynak yazılım
+                    geliştirme sürecinde kullanılan temel araçları
+                    ve web teknolojilerini tanıtmayı amaçlamaktadır.
+                </p>
 
-<section id="teknolojiler">
+            </div>
 
-<div class="section-tag">KULLANILAN ARAÇLAR</div>
+        </section>
 
-<h2 class="section-title">
-Kullanılan Teknolojiler<span style="color:#8565ff">.</span>
-</h2>
 
-<p class="section-desc">
-Web sitesinin hazırlanmasında kullanılan temel
-teknolojiler ve platformlar.
-</p>
+        <!-- TEKNOLOJİLER -->
 
-<div class="cards">
+        <section id="teknolojiler">
 
-<div class="card">
-<div class="card-icon">🌐</div>
-<h3>HTML5</h3>
-<p>
-Web sayfasının temel yapısını oluşturmak,
-içerikleri düzenlemek ve sayfa bölümlerini
-tanımlamak için kullanılmıştır.
-</p>
-</div>
+            <div class="section-tag">
+                KULLANILAN TEKNOLOJİLER
+            </div>
 
-<div class="card">
-<div class="card-icon">🎨</div>
-<h3>CSS3</h3>
-<p>
-Sayfanın renklerini, tasarımını, yazı tiplerini,
-yerleşimini ve mobil uyumluluğunu düzenlemek
-için kullanılmıştır.
-</p>
-</div>
+            <h2 class="section-title">
+                Projede Kullanılan Araçlar<span>.</span>
+            </h2>
 
-<div class="card">
-<div class="card-icon">🐙</div>
-<h3>GitHub Pages</h3>
-<p>
-Hazırlanan web sitesinin internet üzerinden
-erişilebilir hale getirilmesi ve yayınlanması
-için kullanılacak platformdur.
-</p>
-</div>
+            <p class="section-desc">
+                Web sitesinin geliştirilmesinde kullanılan
+                temel teknolojiler ve platformlar.
+            </p>
 
-</div>
+            <div class="cards">
 
-</section>
+                <div class="card">
 
+                    <div class="card-icon">🌐</div>
 
-<!-- ÖĞRENCİ BİLGİLERİ -->
+                    <h3>HTML5</h3>
 
-<section id="ogrenci">
+                    <p>
+                        Web sayfasının temel yapısını oluşturmak,
+                        içerikleri düzenlemek ve sayfa bölümlerini
+                        tanımlamak için kullanılmıştır.
+                    </p>
 
-<div class="section-tag">PROJE SAHİBİ</div>
+                </div>
 
-<h2 class="section-title">
-Öğrenci Bilgileri<span style="color:#8565ff">.</span>
-</h2>
 
-<div class="student">
+                <div class="card">
 
-<div>
-<h2>Proje Hazırlayan</h2>
+                    <div class="card-icon">🎨</div>
 
-<p>
-Bu web sitesi, Açık Kaynak Yazılım Kodlama
-dersi dönem ödevi kapsamında hazırlanmıştır.
-</p>
+                    <h3>CSS3</h3>
 
-<div class="student-info">
-<p><span>Ad Soyad:</span> [Ad Soyad]</p>
-<p><span>Ders:</span> Açık Kaynak Yazılım Kodlama</p>
-<p><span>Proje Yılı:</span> 2026</p>
-</div>
+                    <p>
+                        Sayfanın renklerini, yazı tiplerini,
+                        yerleşimini, tasarımını ve mobil
+                        uyumluluğunu düzenlemek için kullanılmıştır.
+                    </p>
 
-</div>
+                </div>
 
-</div>
 
-</section>
+                <div class="card">
 
+                    <div class="card-icon">🐙</div>
 
-<!-- İLETİŞİM -->
+                    <h3>GitHub Pages</h3>
 
-<section id="iletisim">
+                    <p>
+                        Hazırlanan web sitesinin internet
+                        üzerinden erişilebilir şekilde
+                        yayınlanması için kullanılan platformdur.
+                    </p>
 
-<div class="contact">
+                </div>
 
-<div class="section-tag">TEŞEKKÜRLER</div>
+            </div>
 
-<h2 class="section-title">
-Projeme Göz Attığınız İçin Teşekkürler!
-</h2>
+        </section>
 
-<p>
-Bu çalışma, Açık Kaynak Yazılım Kodlama
-dersi kapsamında hazırlanmıştır.
-</p>
 
-<a href="#anasayfa" class="btn primary">
-Yukarı Dön ↑
-</a>
+        <!-- ÖĞRENCİ BİLGİLERİ -->
 
-</div>
+        <section id="ogrenci">
 
-</section>
+            <div class="section-tag">
+                PROJE SAHİBİ
+            </div>
 
-</main>
+            <h2 class="section-title">
+                Öğrenci Bilgileri<span>.</span>
+            </h2>
 
+            <p class="section-desc">
+                Dönem projesini hazırlayan öğrenciye ait bilgiler.
+            </p>
 
-<!-- FOOTER -->
+            <div class="student-box">
 
-<footer>
+                <h3>Proje Hazırlayan</h3>
 
-<div class="container">
-© 2026 Açık Kaynak Yazılım Kodlama | Dönem Projesi
-</div>
+                <div class="student-row">
+                    <strong>Ad Soyad:</strong>
+                    <span>Yağız Doğan</span>
+                </div>
 
-</footer>
+                <div class="student-row">
+                    <strong>Öğrenci No:</strong>
+                    <span>25420102025</span>
+                </div>
+
+                <div class="student-row">
+                    <strong>Üniversite:</strong>
+                    <span>Gazi Üniversitesi</span>
+                </div>
+
+                <div class="student-row">
+                    <strong>Fakülte:</strong>
+                    <span>Uygulamalı Bilimler Fakültesi</span>
+                </div>
+
+                <div class="student-row">
+                    <strong>Bölüm:</strong>
+                    <span>Fotonik Bölümü</span>
+                </div>
+
+                <div class="student-row">
+                    <strong>Ders:</strong>
+                    <span>Açık Kaynak Yazılım Kodlama</span>
+                </div>
+
+                <div class="student-row">
+                    <strong>Proje Yılı:</strong>
+                    <span>2026</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SON BÖLÜM -->
+
+        <section id="iletisim">
+
+            <div class="contact">
+
+                <div class="section-tag">
+                    DÖNEM PROJESİ
+                </div>
+
+                <h2 class="section-title">
+                    Teşekkürler!
+                </h2>
+
+                <p>
+                    Açık Kaynak Yazılım Kodlama dersi kapsamında
+                    hazırlanan dönem projemi incelediğiniz için
+                    teşekkür ederim.
+                </p>
+
+                <a href="#anasayfa" class="btn primary">
+                    Sayfanın Başına Dön ↑
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ALT BİLGİ -->
+
+    <footer>
+
+        <div class="container">
+            © 2026 Yağız Doğan | Açık Kaynak Yazılım Kodlama Dersi
+        </div>
+
+    </footer>
 
 </body>
 </html>
